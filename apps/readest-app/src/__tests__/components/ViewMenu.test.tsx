@@ -400,3 +400,25 @@ describe('ViewMenu Auto Scroll in paginated mode (#7575)', () => {
     expect(autoScrollItem().disabled).toBe(true);
   });
 });
+
+describe('ViewMenu fixed PDF zoom', () => {
+  it('lets readers select a viewport-independent PDF scale', async () => {
+    currentViewSettings.zoomMode = 'fit-page';
+    render(<ViewMenu bookKey='book-1' />);
+    const button = screen.getByRole('button', { name: 'Manual Zoom' });
+    fireEvent.click(button);
+    await waitFor(() =>
+      expect(mockSaveViewSettings).toHaveBeenCalledWith(
+        {},
+        'book-1',
+        'zoomMode',
+        'original-size',
+        true,
+        false,
+      ),
+    );
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(mockView.renderer.setAttribute).toHaveBeenCalledWith('zoom', 'original-size');
+    currentViewSettings.zoomMode = 'fit-page';
+  });
+});

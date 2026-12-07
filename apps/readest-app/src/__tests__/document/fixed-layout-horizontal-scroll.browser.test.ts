@@ -62,6 +62,25 @@ afterEach(() => {
 });
 
 describe('fixed-layout horizontal scroll mode (readest#4995)', () => {
+  it.each([
+    ['vertical', 'width', 750],
+    ['horizontal', 'height', 1250],
+  ] as const)('keeps the manual scale when the %s scroll viewport shrinks', async (direction, axis, size) => {
+    renderer = mount();
+    renderer.setAttribute('scroll-direction', direction);
+    renderer.setAttribute('zoom', 'original-size');
+    renderer.setAttribute('scale-factor', '125');
+    const page = pageEls(renderer)[0]!;
+    expect(page.getBoundingClientRect()[axis]).toBe(size);
+
+    renderer.style[axis] = '300px';
+    await wait(100);
+
+    expect(page.getBoundingClientRect()[axis]).toBe(size);
+    renderer.setAttribute('zoom', 'fit-width');
+    expect(page.getBoundingClientRect()[axis]).toBe(375);
+  });
+
   it('lays pages side by side, scaled fit-to-height', () => {
     renderer = mount('ltr');
     const pages = pageEls(renderer);

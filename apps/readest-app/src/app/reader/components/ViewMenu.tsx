@@ -5,7 +5,14 @@ import { useRouter } from 'next/navigation';
 import { BiMoon, BiSun } from 'react-icons/bi';
 import { PiGear, PiChartBar, PiCardsThree } from 'react-icons/pi';
 import { TbSunMoon } from 'react-icons/tb';
-import { MdZoomOut, MdZoomIn, MdCheck, MdInfoOutline, MdOutlineSensors } from 'react-icons/md';
+import {
+  MdZoomOut,
+  MdZoomIn,
+  MdCheck,
+  MdInfoOutline,
+  MdOutlineSensors,
+  MdOutlineStraighten,
+} from 'react-icons/md';
 import { MdRemove, MdAdd, MdContrast } from 'react-icons/md';
 import { MdSync, MdSyncProblem } from 'react-icons/md';
 import { IoMdExpand } from 'react-icons/io';
@@ -489,6 +496,19 @@ const ViewMenu: React.FC<ViewMenuProps> = ({
               >
                 <TbArrowAutofitWidth />
               </button>
+              {bookData.book?.format === 'PDF' && (
+                <button
+                  title={_('Manual Zoom')}
+                  aria-pressed={zoomMode === 'original-size'}
+                  onClick={setZoomMode.bind(null, 'original-size')}
+                  className={clsx(
+                    'hover:bg-base-300 text-base-content rounded-full p-2',
+                    zoomMode === 'original-size' && 'bg-base-300/75',
+                  )}
+                >
+                  <MdOutlineStraighten />
+                </button>
+              )}
             </div>
 
             <MenuItem
